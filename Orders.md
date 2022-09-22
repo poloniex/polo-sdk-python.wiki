@@ -1,0 +1,356 @@
+## Create Order
+
+<a href="../blob/master/polosdk/rest/orders.py#L75"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### create
+
+```python
+create(time_in_force=None, account_type=None, client_order_id=None, **kwargs)
+```
+
+Create an order for an account.
+
+**Args:**
+- <b>`time_in_force`</b> (str, optional): GTC, IOC, FOK. (Default: GTC)
+- <b>`account_type`</b> (str, optional): SPOT is the default and only supported one.
+- <b>`client_order_id`</b> (str, optional): Custom client order id, Maximum 64-character length.
+
+**Keyword Args:**
+- <b>`symbol`</b> (str, required): Controls aggregation by price.
+- <b>`side`</b> (str, required): BUY, SELL.
+- <b>`type`</b> (str, optional): MARKET, LIMIT, LIMIT_MAKER. (Default: MARKET)
+- <b>`price`</b> (str, optional): Price is required for non-market orders.
+- <b>`quantity`</b> (str, optional): Quantity is required for MARKET type and SELL side.
+- <b>`amount`</b> (str, optional): Amount is required for MARKET and BUY side.
+
+
+**Returns:**
+
+ Json object with order id and client order id:
+```
+{
+    'id': (str) Order id,
+    'clientOrderId': (str) ClientOrderId user specifies in request or an empty string
+}
+```
+
+
+**Raises:**
+
+ - <b>`RequestError`</b>:  An error occurred communicating with trade engine.
+
+
+
+**Example:**
+
+ Limit Buy 0.00025 BTC_USDT at 20,000.00:
+```python
+response = client.orders().create(client_order_id='123Abc',
+                                  price='20000',
+                                  quantity='0.00025',
+                                  side='BUY',
+                                  symbol='BTC_USDT',
+                                  type='LIMIT',
+                                  time_in_force='IOC')
+print(response)
+```
+
+Market Buy 5 USDT worth of BTC on BTC_USDT:
+```python
+response = client.orders().create(side='BUY', amount='5', symbol='BTC_USDT')
+print(response)
+```
+
+
+## Open Orders
+
+<a href="../blob/master/polosdk/rest/orders.py#L20"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### get_all
+
+```python
+get_all(**kwargs)
+```
+
+Get a list of active orders for an account.
+
+**Keyword Args:**
+- <b>`symbol`</b> (str, optional): The symbol to trade,like BTC_USDT. Default is for all symbols if not specified.
+- <b>`side`</b> (str, optional): Possible sides. (BUY, SELL)
+- <b>`from`</b> (int, optional): It is 'orderId'. The query begin at 'from', and it is 0 when you first query.
+- <b>`direction`</b> (str, optional): Possible values. (PRE, NEXT)
+- <b>`accountType`</b> (str, optional): SPOT is the default and only supported one.
+- <b>`limit`</b> (int, optional): The max number of orders could be returned.
+
+
+
+**Returns:**
+
+ A list of json object's with order status':
+```
+[
+    {
+        'id': (str) Order id,
+        'clientOrderId': (str) User specified id or an empty string,
+        'symbol': (str) The symbol to trade, like BTC_USDT,
+        'state': (str) Possible states(PENDING_NEW, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PARTIALLY_CANCELED, CANCELED, REJECTED, EXPIRED, FAILED),
+        'accountType': (str) Account type,
+        'side': (str) Possible sides(BUY, SELL),
+        'type': (str) Possible types(MARKET, LIMIT, LIMIT_MAKER),
+        'timeInForce': (str) Possible values(GTC, IOC, FOK),
+        'quantity': (str) Quote units to be traded for order,
+        'price': (str) Price for the order,
+        'avgPrice': (str) avgPrice = filledAmount/filledQuantity,
+        'amount': (str) Base units to be traded for order,
+        'filledQuantity': (str) Quote units already filled,
+        'filledAmount': (str) Base units already filled,
+        'createTime': (int) Create time,
+        'updateTime': (int) Update time
+    },
+    {...}
+    ...
+]
+```
+
+
+**Raises:**
+
+ - <b>`RequestError`</b>:  An error occurred communicating with trade engine.
+
+
+
+**Example:**
+
+ ```python
+response = client.orders().get_all()
+print(response)
+```
+
+## Order Details
+
+<a href="../blob/master/polosdk/rest/orders.py#L181"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### get_by_id
+
+```python
+get_by_id(order_id=None, client_order_id=None)
+```
+
+Create an order for an account. order_id or client_order_id is required.
+
+**Args:**
+
+ - <b>`order_id`</b> (str, optional):  Order id.
+ - <b>`client_order_id`</b> (str, optional):  Client order id.
+
+**Returns:**
+
+ Json object with order's status:
+```
+{
+    'id': (str) Order id,
+    'clientOrderId': (str) User specified id or an empty string,
+    'symbol': (str) The symbol to trade, like BTC_USDT,
+    'state': (str) Possible states(PENDING_NEW, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PARTIALLY_CANCELED, CANCELED, REJECTED, EXPIRED, FAILED),
+    'accountType': (str) Account type,
+    'side': (str) Possible sides(BUY, SELL),
+    'type': (str) Possible types(MARKET, LIMIT, LIMIT_MAKER),
+    'timeInForce': (str) Possible values(GTC, IOC, FOK),
+    'quantity': (str) Quote units to be traded for order,
+    'price': (str) Price for the order,
+    'avgPrice': (str) avgPrice = filledAmount/filledQuantity,
+    'amount': (str) Base units to be traded for order,
+    'filledQuantity': (str) Quote units already filled,
+    'filledAmount': (str) Base units already filled,
+    'createTime': (int) Create time,
+    'updateTime': (int) Update time
+}
+```
+
+
+**Raises:**
+
+ - <b>`RequestError`</b>:  An error occurred communicating with trade engine.
+
+
+
+**Example:**
+
+ Get order by client order id:
+```python
+response = client.orders().get_by_id(client_order_id='123Abc')
+print(response)
+```
+
+Get order by order id:
+```python
+response = client.orders().get_by_id(order_id='21934611974062080')
+print(response)
+```
+
+## Cancel Order by Id
+
+<a href="../blob/master/polosdk/rest/orders.py#L233"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### cancel_by_id
+
+```python
+cancel_by_id(order_id=None, client_order_id=None)
+```
+
+Cancel an active order. Order_id or client_order_id is required, order_id is used if both are provided.
+
+
+
+**Args:**
+
+ - <b>`order_id`</b> (str, optional):  Order's id.
+ - <b>`client_order_id`</b> (str, optional):  Order's clientOrderId.
+
+
+
+**Returns:**
+
+ Json object with information on deleted order:
+```
+{
+    'orderId': (str) The order id,
+    'clientOrderId': (str) clientOrderId of the order,
+    'state': (str) Order's state (PENDING_CANCEL),
+    'code': (int) Response code,
+    'message': (str) Response message
+}
+```
+
+
+**Raises:**
+
+ - <b>`RequestError`</b>:  An error occurred communicating with trade engine.
+
+
+
+**Example:**
+
+ Cancel order by client order id:
+```python
+response = client.orders().cancel_by_id(client_order_id='123Abc')
+print(response)
+```
+
+Cancel order by order id:
+```python
+response = client.orders().cancel_by_id(order_id='21934611974062080')
+print(response)
+```
+
+## Cancel Multiple Orders by Ids
+
+<a href="../blob/master/polosdk/rest/orders.py#L273"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### cancel_by_multiple_ids
+
+```python
+cancel_by_multiple_ids(order_ids=None, client_order_ids=None)
+```
+
+Batch cancel one or many active orders in an account by IDs. Order_ids or client_order_ids is required.
+
+
+
+**Args:**
+
+ - <b>`order_ids`</b> (str, optional):  List of order ids.
+ - <b>`client_order_ids`</b> (str, optional):  List of client order ids.
+
+
+
+**Returns:**
+
+List of json objects with information on deleted orders:
+```
+[
+    {
+        'orderId': (str) The order id,
+        'clientOrderId': (str) clientOrderId of the order,
+        'state': (str) Order's state (PENDING_CANCEL),
+        'code': (int) Response code,
+        'message': (str) Response message
+    },
+    {...},
+    ...
+]
+```
+
+
+**Raises:**
+
+ - <b>`RequestError`</b>:  An error occurred communicating with trade engine.
+
+
+
+**Example:**
+
+Cancel order multiple orders:
+```python
+response = client.orders().cancel_by_multiple_ids(order_ids=["12345", "67890"], client_order_ids=["33344", "myId-1"])
+print(response)
+```
+
+## Cancel All Orders
+
+<a href="../blob/master/polosdk/rest/orders.py#L133"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### cancel
+
+```python
+cancel(symbol=None, account_type=None)
+```
+
+Batch cancel all orders in an account. symbol or account_type is required.
+
+
+
+**Args:**
+
+ - <b>`symbol`</b> (str[], optional):  If symbols are specified then all orders with those symbols will be canceled.  If symbols are not specified or array is empty, it will cancel user's all orders  for all symbols.
+ - <b>`account_type`</b> (str[], optional):  SPOT is the only supported one.
+
+
+
+**Returns:**
+
+ A list of json objects with information on all deleted orders:
+```
+[
+    {
+        'orderId': (str) The order id,
+        'clientOrderId': (str) clientOrderId of the order,
+        'state': (str) Order's state (PENDING_CANCEL),
+        'code': (int) Response code,
+        'message': (str) Response message
+    },
+    {...},
+    ...
+]
+```
+
+
+**Raises:**
+
+ - <b>`RequestError`</b>:  An error occurred communicating with trade engine.
+
+
+
+**Example:**
+
+ Cancel all orders on 'BTC_USDT':
+```python
+response = client.orders().cancel(symbol='BTC_USDT')
+print(response)
+```
+
+Cancel all orders on 'SPOT' account:
+```python
+response = client.orders().cancel(account_type='SPOT')
+print(response)
+```
