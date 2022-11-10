@@ -1,6 +1,6 @@
 ## Create Order
 
-<a href="../blob/master/polosdk/rest/orders.py#L75"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="../blob/master/polosdk/rest/orders.py#L78"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### create
 
@@ -130,7 +130,7 @@ print(response)
 
 ## Order Details
 
-<a href="../blob/master/polosdk/rest/orders.py#L181"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="../blob/master/polosdk/rest/orders.py#L185"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### get_by_id
 
@@ -192,7 +192,7 @@ print(response)
 
 ## Cancel Order by Id
 
-<a href="../blob/master/polosdk/rest/orders.py#L233"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="../blob/master/polosdk/rest/orders.py#L237"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### cancel_by_id
 
@@ -247,7 +247,7 @@ print(response)
 
 ## Cancel Multiple Orders by Ids
 
-<a href="../blob/master/polosdk/rest/orders.py#L273"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="../blob/master/polosdk/rest/orders.py#L277"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### cancel_by_multiple_ids
 
@@ -300,7 +300,7 @@ print(response)
 
 ## Cancel All Orders
 
-<a href="../blob/master/polosdk/rest/orders.py#L133"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="../blob/master/polosdk/rest/orders.py#L137"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### cancel
 
