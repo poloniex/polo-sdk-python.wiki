@@ -354,3 +354,83 @@ Cancel all orders on 'SPOT' account:
 response = client.orders().cancel(account_type='SPOT')
 print(response)
 ```
+
+## Kill Switch
+
+<a href="../blob/master/polosdk/rest/orders.py#L491"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### set_kill_switch
+
+```python
+set_kill_switch(timeout)
+```
+
+Kill switch mechanism allows to set a timer that cancels all regular and smartorders after the timeout has expired. Timeout can be reset by calling this command again with a new timeout value. A timeout value of -1 disables the timer. Timeout is defined in seconds.
+
+
+
+**Args:**
+ 
+ - <b>`timeout`<b> (str, required): Timer value in seconds; range is -1 and 10 to 600.  Must be a number.
+
+
+
+**Returns:**
+
+ A list of json objects with kill switch results:
+```     
+{
+    'startTime': (int) Time when timer is started (milliseconds since UNIX epoch),
+    'cancellationTime': (int) Time when timer is set to expire which will trigger cancellation (milliseconds since UNIX epoch)
+}
+```
+
+
+**Raises:**
+ 
+ - <b>`RequestError`</b>:  An error occurred communicating with trade engine. 
+
+
+
+**Example:**
+
+```python
+response = client.orders().set_kill_switch('15')
+print(response)
+```
+
+## Kill Switch Status
+
+<a href="../blob/master/polosdk/rest/orders.py#L518"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### get_kill_switch
+
+```python
+get_kill_switch()
+```
+
+Get status of kill switch. If there is an active kill switch then the start and cancellation time is returned. If no active kill switch then an error message with code is returned.
+
+**Returns:**
+
+Json object with kill switch results:
+```     
+{
+    'startTime': (int) Time when timer is started (milliseconds since UNIX epoch),
+    'cancellationTime': (int) Time when timer is set to expire which will trigger cancellation (milliseconds since UNIX epoch)
+}
+```
+
+
+**Raises:**
+ 
+ - <b>`RequestError`</b>:  An error occurred communicating with trade engine. 
+
+
+
+**Example:**
+
+```python
+response = client.orders().get_kill_switch()
+print(response)
+```
