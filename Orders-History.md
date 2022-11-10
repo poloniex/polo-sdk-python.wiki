@@ -1,11 +1,11 @@
 ## Orders History
 
-<a href="../blob/master/polosdk/rest/orders.py#L316"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="../blob/master/polosdk/rest/orders.py#L320"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### get_history
 
 ```python
-get_history(account_type=None, hide_cancel=None, start_time=None, end_time=None, **kwargs)
+get_history(account_type=None, hide_cancel=None, start_time=None, end_time=None, begins_from=None, **kwargs)
 ```
 
 Get a list of historical orders in an account.
@@ -15,12 +15,12 @@ Get a list of historical orders in an account.
 - <b>`hide_cancel`</b> (bool, optional): true or false. Whether canceled orders should not be retrieved.  (Default: false)
 - <b>`start_time`</b> (int, optional): (milliseconds since UNIX epoch) Orders updated before startTime will not be  retrieved.
 - <b>`end_time`</b> (int, optional): (milliseconds since UNIX epoch) Orders updated after endTime will not be retrieved.
+- <b>`begins_from`</b> (int, optional): An 'orderId'. The query begins at ‘from'.
 
 **Keyword Args:**
 - <b>`type`</b> (str, optional): MARKET, LIMIT, LIMIT_MAKER. (Default: all types)
 - <b>`side`</b> (str, optional): BUY, SELL. (Default: both sides)
 - <b>`symbol`</b> (str, optional): Any supported symbol. (Default: all symbols)
-- <b>`from`</b> (int, optional): An 'orderId'. The query begins at ‘from'.
 - <b>`direction`</b> (str, optional): PRE, NEXT The direction before or after ‘from'.
 - <b>`states`</b> (str, optional): FAILED, FILLED, CANCELED. PARTIALLY_CANCELED Multiple states can be specified and separated with comma. (Default: all states)
 - <b>`limit`</b> (int, optional): The max number of orders could be returned. (Default: 100)
@@ -74,7 +74,7 @@ print(response)
 
 ### get_history
 ```python
-get_history(account_type=None, hide_cancel=None, start_time=None, end_time=None, **kwargs)
+get_history(account_type=None, hide_cancel=None, start_time=None, end_time=None, begins_from=None, **kwargs)
 ```
 
 Get a list of historical smart orders in an account.
@@ -84,12 +84,12 @@ Get a list of historical smart orders in an account.
 - <b>`hide_cancel`</b> (bool, optional): true or false. Whether canceled orders should not be retrieved.  (Default: false)
 - <b>`start_time`</b> (int, optional): (milliseconds since UNIX epoch) Orders updated before startTime will not be retrieved.
 - <b>`end_time`</b> (int, optional): (milliseconds since UNIX epoch) Orders updated after endTime will not be retrieved.
+- <b>`begins_from`</b> (int, optional): An 'orderId'. The query begins at ‘from'.
 
 **Keyword Args:**
 - <b>`type`</b> (str, optional): MARKET, LIMIT, LIMIT_MAKER. (Default: all types)
 - <b>`side`</b> (str, optional): BUY, SELL. (Default: both sides)
 - <b>`symbol`</b> (str, optional): Any supported symbol. (Default: all symbols)
-- <b>`from`</b> (int, optional): An 'orderId'. The query begins at ‘from'.
 - <b>`direction`</b> (str, optional): PRE, NEXT The direction before or after ‘from'.
 - <b>`states`</b> (str, optional): FAILED, FILLED, CANCELED. PARTIALLY_CANCELED Multiple states can be specified and separated with comma. (Default: all states)
 - <b>`limit`</b> (int, optional): The max number of orders could be returned. (Default: 100)
