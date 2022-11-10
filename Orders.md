@@ -69,17 +69,19 @@ print(response)
 ### get_all
 
 ```python
-get_all(**kwargs)
+get_all(account_type=None, begins_from=None, **kwargs)
 ```
 
 Get a list of active orders for an account.
 
+**Args:**
+- <b>`account_type`</b> (str, optional): SPOT is the default and only supported one.
+- <b>`begins_from`</b> (int, optional): It is 'orderId'. The query begin at 'from', and it is 0 when you first query.
+
 **Keyword Args:**
 - <b>`symbol`</b> (str, optional): The symbol to trade,like BTC_USDT. Default is for all symbols if not specified.
 - <b>`side`</b> (str, optional): Possible sides. (BUY, SELL)
-- <b>`from`</b> (int, optional): It is 'orderId'. The query begin at 'from', and it is 0 when you first query.
 - <b>`direction`</b> (str, optional): Possible values. (PRE, NEXT)
-- <b>`accountType`</b> (str, optional): SPOT is the default and only supported one.
 - <b>`limit`</b> (int, optional): The max number of orders could be returned.
 
 
