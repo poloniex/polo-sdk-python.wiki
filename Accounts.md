@@ -148,6 +148,65 @@ response = client.accounts().get_account_balances(<accountId>)
 print(response)
 ```
 
+## Account Activity
+
+<a href="../blob/master/polosdk/rest/accounts.py#L242"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+
+### account activity 
+
+```python
+get_activity(start_time, end_time, activity_type, begins_from, **kwargs)
+```
+
+Get a list of activities such as airdrop, rebates, staking, credit/debit adjustments, and other (historical adjustments).
+
+**Args:**
+ 
+ - <b>`start_time`</b> (int, optional): Trades filled before startTime will not be retrieved.(milliseconds since UNIX epoch)
+ - <b>`end_time`</b> (int, optional): Trades filled after endTime will not be retrieved.(milliseconds since UNIX epoch)
+ - <b>`activity_type`</b> (int, optional): Type of activity: ALL: 200, AIRDROP: 201, COMMISSION_REBATE: 202, STAKING: 203, REFERAL_REBATE: 204, CREDIT_ADJUSTMENT: 104, DEBIT_ADJUSTMENT: 105, OTHER: 199.  Must use numeric code.
+ - <b>`begins_from`</b> (int, optional): It is 'id'. The query begin at ‘from', and the default is 0.
+
+**Keyword Args:**
+
+ - <b>`limit`</b> (int, optional): The max number of records could be returned. Default is 100 and max is 1000.
+ - <b>`direction`</b> (str, optional): PRE, NEXT, default is NEXT.
+ - <b>`currency`</b> (str, optional): The transferred currency, like USDT. Default is for all currencies, if not specified.
+
+
+**Returns:**
+
+List of json objects with account activity information:
+```      
+[
+  {
+    'id': (str) Activity ID,
+    'currency': (str) Currency like BTC, ETH etc,
+    'amount': (str) Amount of the activity (can be negative),
+    'state': (str) State of the activity (ex. SUCCESS),
+    'createTime': (int) Datetime of the activity,
+    'description': (str) Activity details,
+    'activityType': (int) type of activity
+  },
+  {...},
+  ...
+]
+```
+
+
+**Raises:**
+ 
+ - <b>`RequestError`</b>:  An error occurred communicating with trade engine. 
+
+
+
+**Example:**
+
+ ```python
+response = client.accounts().get_activity()
+print(response)
+```
+
 ## Transfer Balances
 
 <a href="../blob/master/polosdk/rest/accounts.py#L140"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
