@@ -198,15 +198,16 @@ print(response)
 ### get_transfers
 
 ```python
-get_transfers(**kwargs)
+get_transfers(begins_from=None, **kwargs)
 ```
 
 Get a list of transfer records of a user.
 
-**Keyword Args:**
+**Args:**
+ - <b>`begins_from`</b> (int, optional):  It is 'transferId'. The query begin at ‘from', and the default is 0.
 
+**Keyword Args:**
  - <b>`limit`</b> (int, optional):  The max number of records could be returned.
- - <b>`from`</b> (int, optional):  It is 'transferId'. The query begin at ‘from', and the default is 0.
  - <b>`direction`</b> (str, optional):  PRE, NEXT, default is NEXT.
  - <b>`currency`</b> (str, optional):  The transferred currency, like USDT. Default is for all currencies, if not specified.
 
@@ -246,7 +247,7 @@ print(response)
 
 ---
 
-<a href="../blob/master/polosdk/rest/accounts.py#L206"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
+<a href="../blob/master/polosdk/rest/accounts.py#L214"><img align="right" style="float:right;" src="https://img.shields.io/badge/-source-cccccc?style=flat-square"></a>
 
 ### get_transfer
 
