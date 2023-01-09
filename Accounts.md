@@ -257,13 +257,15 @@ print(response)
 ### get_transfers
 
 ```python
-get_transfers(begins_from=None, **kwargs)
+get_transfers(begins_from=None, start_time=None, end_time=None, **kwargs)
 ```
 
 Get a list of transfer records of a user.
 
 **Args:**
  - <b>`begins_from`</b> (int, optional):  It is 'transferId'. The query begin at ‘from', and the default is 0.
+ - <b>`start_time`</b> (int, optional): Transfers before start time will not be retrieved. (milliseconds since UNIX epoch)
+ - <b>`end_time`</b> (int, optional): Transfers after end time will not be retrieved. (milliseconds since UNIX epoch)
 
 **Keyword Args:**
  - <b>`limit`</b> (int, optional):  The max number of records could be returned.
