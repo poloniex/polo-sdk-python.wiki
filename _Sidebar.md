@@ -3,9 +3,12 @@
 ### Public Endpoints
 * [Reference Data](./Reference-Data)
 * [Market Data](./Market-Data)
+* [Margin Data](./Margin-Data)
 ### Authenticated Endpoints
 * [Accounts](./Accounts)
+* [Subaccounts](./Subaccounts)
 * [Wallets](./Wallets)
+* [Margin](./Margin)
 * [Orders](./Orders)
 * [Smart Orders](./Smart-Orders)
 * [Orders History](./Orders-History)
